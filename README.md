@@ -43,3 +43,30 @@
 
 ```bash
 mvn spring-boot:run
+```
+
+启动后访问 http://localhost:8080。
+
+## 测试
+
+```bash
+mvn test
+```
+
+`UserControllerTest` 包含 3 个接口测试：注册成功、重复注册、登录密码错误。
+
+## 认证说明
+
+登录成功后返回 `data` 中的 JWT，后续请求需要带：
+
+```http
+Authorization: Bearer <token>
+```
+
+token 有效期 12 小时。未登录或 token 无效返回 401 + JSON。
+
+## 已知问题与后续
+
+- 密码使用 MD5，生产应换成 BCrypt。
+- JWT 密钥目前硬编码，后续移入配置或环境变量。
+- 暂无 refresh token。
